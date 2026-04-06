@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Face Detection System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Real-Time Face Detection</h1>
+    <p>A professional web application utilizing Python, OpenCV and Haar Cascades to detect human faces in real-time streams and static images.</p>
+    
+    <div class="mt-2">
+        {% if session.logged_in %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Login to System</a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline" style="margin-left:1rem;">Learn More</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="grid mt-2">
+    <div class="card">
+        <h3>Fast Processing</h3>
+        <p>Uses optimized Haar Cascade classifiers for rapid detection and real-time bounding box rendering across video frames.</p>
+    </div>
+    <div class="card">
+        <h3>Image Upload</h3>
+        <p>Upload any standard image (JPG, PNG) and immediately process it to detect and highlight single or multiple faces.</p>
+    </div>
+    <div class="card">
+        <h3>Live Webcam</h3>
+        <p>Access your local webcam feed securely and track faces dynamically as you move through the camera's field of view.</p>
+    </div>
+</div>
+{% endblock %}

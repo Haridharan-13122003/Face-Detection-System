@@ -1,0 +1,4 @@
+Flask==2.2.5
+opencv-python
+Werkzeug==2.2.3
+numpy==1.21.6

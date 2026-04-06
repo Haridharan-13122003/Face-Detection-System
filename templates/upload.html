@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image | Face Detection System{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 600px;">
+    <h2 class="text-center mb-1">Image Upload Detection</h2>
+    <p class="text-center text-muted mb-2">Upload a portrait or group photo to locate human features.</p>
+
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="file">Select File (JPG, PNG)</label>
+            <input type="file" id="file" name="file" class="form-control" accept="image/jpeg, image/png" required style="padding: 1.5rem; border: 2px dashed var(--border-color); cursor: pointer;">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><polyline points="7 9 12 4 17 9"></polyline><line x1="12" y1="4" x2="12" y2="16"></line></svg>
+            Upload and Process
+        </button>
+    </form>
+</div>
+{% endblock %}

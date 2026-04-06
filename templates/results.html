@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Results | Face Detection System{% endblock %}
+
+{% block content %}
+<div class="text-center" style="margin-top: 1rem;">
+    <h2>Detection Results Complete</h2>
+    
+    {% if num_faces == 0 %}
+        <div class="alert error" style="display: inline-block; margin-top: 1rem;">
+            No face detected in the given image.
+        </div>
+    {% else %}
+        <div class="alert success" style="display: inline-block; margin-top: 1rem; color: #000;">
+            Status: Face(s) successfully detected. Count: <strong>{{ num_faces }}</strong>
+        </div>
+    {% endif %}
+
+    <div class="output-container">
+        <h3>Processed Output</h3>
+        <img src="{{ url_for('static', filename='output/' + processed_img) }}" alt="Processed Feedback" class="image-frame">
+    </div>
+
+    <div class="mt-2 mb-2">
+        <a href="{{ url_for('upload') }}" class="btn btn-outline" style="margin-right: 1rem;">Analyze Another</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

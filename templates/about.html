@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}About | Face Detection System{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 800px; margin-top: 2rem;">
+    <h2>About The Project</h2>
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+    
+    <p class="mb-1">
+        This web application is a proof-of-concept for automated real-time face detection. It was built using a robust stack to simulate environments seen in modern educational and security projects.
+    </p>
+
+    <h3 class="mt-2 mb-1">Technology Stack</h3>
+    <ul style="margin-left: 2rem; color: var(--text-muted); margin-bottom: 2rem;">
+        <li><strong>Backend:</strong> Python, Flask</li>
+        <li><strong>Computer Vision:</strong> OpenCV Database, Haar Cascade Classifiers</li>
+        <li><strong>Frontend:</strong> HTML5, Vanilla CSS3, JavaScript</li>
+        <li><strong>Database:</strong> SQLite for user credential management</li>
+    </ul>
+
+    <h3 class="mb-1">Real-World Applications</h3>
+    <p class="mb-1">Face detection systems serve as the foundation for complex technological processes. Some real-world applications include:</p>
+    <ul style="margin-left: 2rem; color: var(--text-muted); margin-bottom: 2rem;">
+        <li><strong>Security & Surveillance:</strong> Identifying presence of human subjects in restricted areas.</li>
+        <li><strong>Attendance Systems:</strong> Streamlining roll-calls in educational institutes or corporate offices.</li>
+        <li><strong>Photography & Camera Apps:</strong> Auto-focusing on faces and applying visual filters.</li>
+        <li><strong>Biometrics Integration:</strong> The first step before performing detailed facial recognition or emotion analysis.</li>
+    </ul>
+
+    <h3 class="mb-1">How It Works</h3>
+    <p class="mb-1">
+        The application processes input—either an uploaded statics image or a live video feed block. Frames are converted to grayscale to optimize processing speed. OpenCV's 
+        <code>detectMultiScale</code> function is then directed to locate contiguous regions that match the attributes trained into the Haar Cascade frontal face XML model. Bounding boxes are then drawn, and the processed image is returned to the user.
+    </p>
+</div>
+{% endblock %}

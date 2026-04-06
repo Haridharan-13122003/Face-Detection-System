@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Webcam Detection | Face Detection System{% endblock %}
+
+{% block content %}
+<div class="text-center" style="margin-top: 1rem;">
+    <h2>Live Vision Stream</h2>
+    <p class="text-muted mb-2">Connecting to primary camera interface...</p>
+
+    <div class="output-container">
+        <!-- Render the video frame securely via Flask Response -->
+        <img src="{{ url_for('video_feed') }}" alt="Video Stream Loading..." class="video-frame">
+    </div>
+
+    <div class="mt-2">
+        <span class="btn btn-outline" style="cursor: default; color: var(--accent); border-color: var(--accent); margin-right: 1rem;">
+            &#x25CF; Camera Started
+        </span>
+        <a href="{{ url_for('stop_camera') }}" class="btn btn-danger">Stop Camera & Return</a>
+    </div>
+</div>
+{% endblock %}
